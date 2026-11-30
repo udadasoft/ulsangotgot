@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>울산곳곳 | 우리 동네가 게임이 됐다 · PC 드라이빙 게임</title>
+<meta name="description" content="울산 토박이들이 울산을 그대로 게임 속에 옮기고 있는 PC 드라이빙 게임. 첫 동네는 삼산동이에요. 지금 사전등록하면 12월 말 얼리액세스에 초대해 드려요.">
+<meta property="og:title" content="울산곳곳 | 우리 동네가 게임이 됐다">
+<meta property="og:description" content="울산 토박이들이 만드는 PC 드라이빙 게임, 첫 동네는 삼산동. 사전등록하고 12월 말 얼리액세스 받기">
+<meta property="og:url" content="https://ye1im.github.io/ulsangotgot/">
+<meta property="og:image" content="https://ye1im.github.io/ulsangotgot/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A2A4A">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+
+<script>
+/* ============ 설정 (여기 두 줄만 채우면 됩니다) ============ */
+window.UG_CONFIG = {
+  // 구글 Apps Script 웹 앱 URL (setup 안내 참고)
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxFolK-IWWoAtyEVEGjvnI9MHmH-TJ99LpFhDepnofOpQq6TyQtvOWxT5Kbhe1qTx8/exec",
+  // 메타 픽셀(데이터세트) ID - 숫자만
+  PIXEL_ID: "1008810372279296"
+};
+/* Netlify 무료 플랜 배지(오른쪽 아래 197×64px) 자리: 배포 주소에서는 처음부터 비워 두고,
+   배지가 실제로 뜨면 아래 스크립트가 크기를 다시 재서 맞춤 (배지가 없어지면 자동으로 0) */
+if (/\.netlify\.app$/.test(location.hostname)) {
+  document.documentElement.style.setProperty('--bb', '64px');
+  document.documentElement.style.setProperty('--bw', '197px');
+}
+</script>
+
+<!-- Meta Pixel -->
+<script>
+(function(){
+  var id = window.UG_CONFIG.PIXEL_ID;
+  window.ugTrack = function(){};
+  if(!id) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  // 버튼이 #register 같은 같은 페이지 안 위치로 이동할 때 픽셀이 PageView를 또 세지 않도록 (방문 수 부풀림 방지)
+  fbq.disablePushState = true;
+  fbq('init', id);
+  fbq('track', 'PageView');
+  window.ugTrack = function(type, name, params){ try{ fbq(type, name, params||{}); }catch(e){} };
+})();
+</script>
+
+<style>
+:root{
+  --navy:#0A2A4A; --navy2:#0E3A63; --orange:#FF6B2C; --orange-d:#E8551A;
+  --sky:#3FB8E8; --cream:#FFF6EC; --ink:#0A2A4A; --muted:#5B6B7E; --line:#E7DDCF;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.display{font-family:"Black Han Sans",sans-serif;font-weight:400;letter-spacing:-.5px;line-height:1.15}
+
+/* header */
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand img{height:40px;width:auto;display:block}
+.brand span{font-family:"Black Han Sans",sans-serif;font-size:22px;position:relative;top:2px} /* 블랙한산스가 위로 떠 있어 고래 중심에 맞춤 */
+.brand b{color:var(--orange);font-weight:400}
+.top .b2b-link{color:#fff;opacity:.85;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #ffffff55;padding:7px 12px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;padding:110px 0 64px}
+.hero-bg{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(10,42,74,.80) 0%,rgba(10,42,74,.70) 40%,rgba(10,42,74,.30) 58%,rgba(10,42,74,.92) 100%),
+  var(--hero-img, radial-gradient(120% 80% at 50% 38%, #FF6B2C 0 12%, #c95a33 18%, #0E3A63 46%, #0A2A4A 70%));
+  background-size:cover;background-position:center,var(--hero-pos,center)}
+.hero-road{position:absolute;left:50%;bottom:-10px;width:900px;max-width:none;transform:translateX(-50%);opacity:.9}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;gap:6px;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.2px;background:#ffffff1f;border:1px solid #ffffff33;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px #FF6B2C44}
+.hero h1{font-size:clamp(40px,10vw,76px);margin:18px 0 14px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p.lead{font-size:clamp(16px,4.2vw,19px);opacity:.92;max-width:560px;margin:0 0 26px}
+
+/* forms */
+.form-card{background:#fff;color:var(--ink);border-radius:var(--radius);padding:18px;max-width:520px;box-shadow:0 20px 50px #0007}
+.row{display:flex;gap:8px}
+.input{width:100%;font:inherit;font-size:16px;padding:15px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--navy)}
+select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:15px 20px;background:var(--orange);color:#fff;cursor:pointer;white-space:nowrap;transition:background .15s,transform .05s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--orange-d)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.block{width:100%}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
+.consent input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--orange)}
+.consent button{all:unset;cursor:pointer;text-decoration:underline;color:var(--ink)}
+.consent-opt{margin-top:6px}
+.form-note{font-size:13px;color:var(--muted);margin:10px 2px 0}
+.msg{display:none;font-size:14px;font-weight:600;margin-top:10px;padding:10px 12px;border-radius:10px}
+.msg.err{display:block;background:#FFECE4;color:#B23A0A}
+.done{display:none;text-align:center;padding:14px 6px}
+.done .check{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
+.done h3{margin:0 0 4px;font-size:20px}
+.done p{margin:0;color:var(--muted);font-size:14px}
+/* 사전등록 완료 화면: 체크 아이콘과 제목을 한 줄에 (첫 화면 높이를 넘지 않도록 촘촘하게) */
+#b2cDone{padding:6px 4px}
+#b2cDone .done-head{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+#b2cDone .check{width:32px;height:32px;font-size:18px;margin:0;flex:none}
+#b2cDone h3{margin:0}
+/* 화면이 낮은 폰: 등록을 마친 뒤에는 히어로 설명을 숨겨 완료 화면이 첫 화면 안에 들어가게 */
+@media (max-width:760px) and (max-height:680px){ .hero.is-done .lead{display:none} .hero.is-done h1{margin-bottom:16px} }
+/* 등록 완료 후 공유 버튼: 주황 CTA보다 한 단계 차분하게 (남색 테두리) */
+.done .share-btn{margin-top:14px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-size:16px;padding:12px 16px}
+.done .share-btn:hover{background:var(--cream)}
+.done .share-msg{min-height:0;margin-top:6px;font-size:13px;color:var(--navy);font-weight:600}
+.done .share-msg:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:520px){ .hero-form .row{flex-direction:column} }
+
+/* sections */
+section{padding:72px 0}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--orange)}
+h2{font-size:clamp(28px,7vw,44px);margin:8px 0 14px}
+.sub{color:var(--muted);font-size:17px;max-width:640px;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.feat .n{font-family:"Black Han Sans",sans-serif;color:var(--orange);font-size:28px}
+.feat h3{margin:6px 0 6px;font-size:19px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:760px){ .grid3{grid-template-columns:1fr} }
+
+.gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:30px}
+.shot{border-radius:var(--radius);overflow:hidden;background:var(--navy2);aspect-ratio:16/10;position:relative}
+.shot:first-child{grid-row:span 2;aspect-ratio:auto}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .ph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff88;font-size:14px;font-weight:600;background:repeating-linear-gradient(135deg,#0E3A63 0 14px,#103f6b 14px 28px)}
+.shot .tag{position:absolute;left:12px;bottom:12px;background:#0A2A4Acc;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+@media (max-width:760px){ .gallery{grid-template-columns:1fr;grid-template-rows:none} .shot:first-child{grid-row:auto;aspect-ratio:16/10} }
+
+.dark{background:var(--navy);color:#fff}
+.dark .sub{color:#c9d6e4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 30px;counter-reset:s}
+.step{background:#ffffff10;border:1px solid #ffffff22;border-radius:var(--radius);padding:22px}
+.step b{display:block;font-size:13px;color:var(--orange);letter-spacing:1px;margin-bottom:6px}
+.step h3{margin:0 0 4px;font-size:19px}
+.step p{margin:0;color:#c9d6e4;font-size:15px}
+@media (max-width:760px){ .steps{grid-template-columns:1fr} }
+
+.b2b{background:#fff;border-top:1px solid var(--line)}
+.b2b-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.uses{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.uses li{background:var(--cream);border-radius:14px;padding:16px 18px}
+.uses li strong{display:block;font-size:16px}
+.uses li span{color:var(--muted);font-size:14px}
+.b2b form{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:10px}
+.b2b label{font-size:13px;font-weight:700;margin-bottom:-4px}
+@media (max-width:860px){ .b2b-grid{grid-template-columns:1fr} }
+
+footer{background:#071d34;color:#9fb1c5;font-size:13px;padding:36px 0 110px}
+footer .brand{color:#fff;margin-bottom:12px}
+footer a{color:#c9d6e4}
+
+/* sticky CTA (mobile) */
+/* 배지가 있으면 버튼은 배지 왼쪽에 나란히 (세로 공간을 더 쓰지 않도록) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px calc(16px + var(--bw,0px)) calc(12px + env(safe-area-inset-bottom)) 16px;transform:translateY(130%);transition:transform .25s;pointer-events:none}
+.sticky .btn{padding-left:12px;padding-right:12px}
+.sticky.show{transform:none}
+.sticky .btn{width:100%;pointer-events:auto;box-shadow:0 8px 24px #0A2A4A55,0 2px 6px #0A2A4A33}
+@media (min-width:861px){ .sticky{display:none} }
+
+/* 스크린샷이 생기기 전까지 숨기는 화면 */
+.is-hidden{display:none !important}
+/* 스크린샷 곧 공개 안내 (스크린샷이 생기면 자동으로 숨김) */
+.shot-soon{margin-top:14px;font-weight:600}
+
+/* 게임 스크린샷 배경 (data-bg 파일이 있을 때만 .has-bg가 붙음)
+   글자가 잘 읽히도록 위에 남색 막을 깔고, 밝은 섹션도 흰 글씨로 바꿈. 카드·폼은 원래 밝은 상자 그대로 */
+.has-bg{position:relative;background:linear-gradient(180deg,rgba(7,29,52,.80) 0%,rgba(7,29,52,.70) 45%,rgba(7,29,52,.90) 100%),var(--bg) var(--bg-pos,center)/cover no-repeat,var(--navy);color:#fff;border-top:0}
+.has-bg h2{color:#fff}
+.has-bg .sub{color:#dbe4ee}
+.has-bg .form-note{color:#c9d6e4}
+.has-bg .feat,.has-bg .uses li{background:rgba(255,255,255,.94);border-color:transparent;color:var(--ink)}
+.has-bg .form-head .kicker{color:var(--orange)}
+.has-bg form{color:var(--ink)}                                 /* 문의 폼 안 글자는 원래 남색 그대로 */
+.has-bg .step{background:rgba(7,29,52,.78);border-color:#ffffff33}  /* 배경이 복잡해도 단계 카드 글자가 읽히게 */
+.has-bg .b2b-grid .scr + .scr{border-top:0}
+.shot img + .ph{display:none}                                 /* 스크린샷이 있으면 자리표시 줄무늬 숨김 */
+/* 휴대폰: 한 섹션에 화면이 두 장이면 섹션 전체(2화면 높이)에 사진이 늘어나 너무 확대됨
+   → 사진과 남색 막을 '한 화면 높이'로 맞춰 화면마다 위아래로 반복해서 깔기 */
+@media (max-width:760px){
+  .has-bg{background:
+    linear-gradient(180deg,rgba(7,29,52,.80) 0%,rgba(7,29,52,.70) 45%,rgba(7,29,52,.90) 100%) 0 0/100% var(--sh) repeat-y,
+    var(--bg) var(--bg-x,50%) 0/auto var(--sh) repeat-y,
+    var(--navy)}
+}
+
+/* 갤러리·문의 폼 소제목 */
+.gal-kicker{margin-top:56px}
+.gal-title{margin-bottom:0}
+.form-head{display:none}   /* 휴대폰에서만 문의 폼 화면의 제목으로 보임 (PC는 왼쪽 소개와 나란히 있어서 불필요) */
+
+/* ===== 휴대폰: 섹션 하나 = 화면 하나 =====
+   어떤 휴대폰에서도 다음 섹션이 살짝 보이거나 잘리지 않도록, 각 덩어리(.scr)를 화면 높이에 맞춥니다.
+   svh = 주소창·툴바가 보이는 상태의 화면 높이(인스타 인앱 브라우저 포함). 지원 안 되는 구형 브라우저는 vh로 대체. */
+@media (max-width:760px){
+  /* --top: 각 화면 맨 위에서 제목까지의 거리 (모든 화면 동일) / --pad: 아래 여백 */
+  :root{--sh:100vh;--top:clamp(28px,8vh,80px);--pad:20px}
+  @supports (height:100svh){ :root{--sh:100svh;--top:clamp(28px,8svh,80px)} }
+  section{padding:0}
+  /* 아래 여백은 Netlify 배지 높이(--bb)보다 항상 크게 → 배지가 버튼·폼·체크박스를 가리지 않음 */
+  .hero,.scr{min-height:var(--sh);display:flex;flex-direction:column;justify-content:flex-start;padding-top:var(--top);padding-bottom:max(var(--pad),calc(var(--bb,0px) + 6px))}
+  .hero{padding-top:calc(68px + var(--top) * .5);padding-bottom:max(clamp(20px,4svh,40px),calc(var(--bb,0px) + 6px))}  /* 위쪽 로고 줄(68px) 아래부터 */
+  /* 히어로: 제목·설명은 위에, 사전등록 상자는 화면 아래에 붙임.
+     짧은 폰은 설명과 상자 사이가 좁고(최소 26px), 긴 폰일수록 그 사이가 넓어짐 */
+  .hero > .wrap{flex:1;display:flex;flex-direction:column}
+  .hero .eyebrow{align-self:flex-start}
+  .hero .hero-form{margin-top:auto}
+  /* 얼리액세스 화면도 같은 방식: 단계 카드는 위에, 사전등록 버튼은 화면 아래에 (폭은 첫 화면 버튼처럼 꽉 차게) */
+  section.dark.scr{padding-bottom:max(clamp(20px,4svh,40px),calc(var(--bb,0px) + 6px))}
+  section.dark.scr > .wrap{flex:1;display:flex;flex-direction:column}
+  section.dark.scr .btn{margin-top:auto;align-self:stretch}
+  .hero > .wrap,section.scr > .wrap{width:100%}
+  .scr-sticky{padding-bottom:84px}                             /* 하단 고정 버튼 자리 */
+  .b2b{border-top:0}
+  .b2b-grid{gap:0}
+  .b2b .scr + .scr{border-top:1px solid var(--line)}
+
+  /* 풀페이지 스크롤: 손가락을 떼면 한 장씩 딱 맞춰 넘어감 (강하게 당기는 방식)
+     scroll-snap-stop:always → 세게 넘겨도 한 번에 한 장만 이동
+     입력칸에 글자를 쓰는 동안에는 .nosnap 으로 잠시 끔 (키보드가 올라올 때 화면이 튀지 않게) */
+  html{scroll-snap-type:y mandatory}
+  html.nosnap{scroll-snap-type:none}
+  .hero,.scr{scroll-snap-align:start;scroll-snap-stop:always}
+  footer{scroll-snap-align:end}
+
+  /* 내용이 한 화면에 들어오도록 간격·카드를 촘촘하게 */
+  .grid3{margin-top:20px;gap:10px}
+  .feat{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:14px 16px}
+  .feat .n{grid-row:span 2;font-size:24px;line-height:1}
+  .feat h3{margin:0;font-size:17px}
+  .feat p{font-size:14px;line-height:1.45}
+  .gal-kicker{margin-top:0}
+  .gallery{grid-template-columns:1fr 1fr;margin-top:16px;gap:10px}
+  .shot:first-child{grid-column:span 2}
+  .steps{margin:20px 0 22px;gap:10px}
+  .step{padding:14px 16px}
+  .step h3{font-size:17px}
+  .step p{font-size:14px}
+  .uses{margin-top:16px;gap:8px}
+  .uses li{padding:12px 14px}
+  .b2b form{gap:8px;padding:18px}
+  .b2b form .input{padding:12px 14px}
+  .form-head{display:block;margin-bottom:18px}
+  .gal-title{margin-bottom:0}
+  footer{padding:32px 0 calc(32px + var(--bb,0px) + env(safe-area-inset-bottom))}   /* 고정 버튼 자리는 빼고, 배지 자리만 */
+}
+/* 화면이 낮은 휴대폰(아이폰 SE, 작은 안드로이드): 글자와 여백을 한 단계 더 줄임 */
+@media (max-width:760px) and (max-height:720px){
+  .hero{padding-top:calc(68px + var(--top) * .4)}
+  .hero h1{font-size:34px;margin:12px 0 10px}
+  .hero p.lead{font-size:15px;margin-bottom:18px}
+  .form-card{padding:14px}
+  .form-card .input,.form-card .btn{padding-top:12px;padding-bottom:12px}
+  h2{font-size:26px;margin:6px 0 10px}
+  .sub{font-size:15px}
+  .feat{padding:11px 14px}
+  .feat p{font-size:13px}
+  .step{padding:11px 14px}
+  .step b{margin-bottom:2px}
+  .step h3{font-size:16px}
+  .step p{font-size:13px}
+  .steps{margin:14px 0 16px;gap:8px}
+  .dark .btn{padding-top:13px;padding-bottom:13px}
+  .grid3{margin-top:14px;gap:8px}
+  .uses li{padding:10px 14px}
+  .b2b form{padding:14px 16px}
+  .b2b form .input{padding:10px 12px}
+}
+/* 낮은 화면(680px 이하) + 아래 배지 자리까지 확보해야 해서: 단계 카드 설명 숨김, 문의 폼 촘촘하게 */
+@media (max-width:760px) and (max-height:680px){
+  .step p{display:none}
+  .step{padding:10px 14px}
+  .form-head .kicker{display:none}
+  .form-head{margin-bottom:10px}
+  .b2b form{gap:6px}
+  .b2b form .input{padding-top:9px;padding-bottom:9px}
+}
+/* 아주 낮은 화면(아이폰 SE 사파리 등): 단계 카드의 한 줄 설명은 숨기고 제목만 */
+@media (max-width:760px) and (max-height:600px){
+  .hero-form .consent{margin-top:9px}
+  .hero h1{font-size:31px;margin:10px 0 8px}
+  .hero p.lead{font-size:14px;margin-bottom:12px}
+  h2{font-size:24px}
+  .steps{margin:12px 0 12px;gap:6px}
+  .b2b label{font-size:12px}
+  .form-head h2{font-size:21px}
+  .step{padding:8px 14px}
+  .step h3{font-size:15px}
+  .dark .btn{padding-top:12px;padding-bottom:12px}
+  .b2b form{padding:12px 14px}
+  .b2b form .input{padding-top:7px;padding-bottom:7px}
+  .form-head{margin-bottom:4px}
+  .form-head h2{margin-top:0}
+  .gal-title br{display:none}                       /* "개발 중인 삼산동 화면" 한 줄로 */
+  .shot:first-child{aspect-ratio:2/1}
+  .gallery{margin-top:12px;gap:8px}
+  .dark .sub{font-size:14px}
+}
+
+/* modal */
+dialog{border:0;border-radius:var(--radius);padding:24px;max-width:520px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog h3{margin:0 0 12px}
+dialog table{width:100%;border-collapse:collapse;font-size:14px}
+dialog th,dialog td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+dialog th{background:var(--cream);width:30%}
+dialog p{font-size:13px;color:var(--muted)}
+dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border-radius:10px;padding:10px 12px;margin:0 0 12px;line-height:1.5}
+</style>
+</head>
+<body>
+<!-- Meta Pixel (자바스크립트가 꺼진 브라우저용 방문 기록) -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1008810372279296&ev=PageView&noscript=1"></noscript>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo-whale.png" alt=""><span>울산<b>곳곳</b></span></a>
+    <a class="b2b-link" href="#b2b" data-cta="header_b2b">기관·기업 문의</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg" data-pos="80% 50%"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i></i>PC 드라이빙 게임</span>
+    <h1 class="display">우리 동네가<br><em>게임이 됐다</em></h1>
+    <p class="lead">울산 토박이들이 울산을 그대로<br>게임 속에 옮기고 있어요.<br>첫 동네는 <strong>삼산동</strong>이에요.</p>
+
+    <div class="form-card hero-form" id="register">
+      <form id="b2cForm" novalidate>
+        <div class="row">
+          <input class="input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" required aria-label="이메일 주소">
+          <button class="btn" type="submit" data-cta="hero_submit">사전등록하기</button>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consent" required> <span>(필수) 만 14세 이상이며, <button type="button" data-open="privacyB2C">개인정보 수집·이용</button>에 동의합니다.</span></label>
+        <label class="consent consent-opt"><input type="checkbox" name="marketing"> <span>(선택) <button type="button" data-open="marketingB2C">광고성 정보 수신</button>에 동의합니다.</span></label>
+        <div class="msg" role="alert"></div>
+      </form>
+      <div class="done" id="b2cDone">
+        <div class="done-head"><div class="check">✓</div><h3>사전등록 완료!</h3></div>
+        <p>12월 말 얼리액세스가 열리면 가장 먼저 <span style="white-space:nowrap">메일로 초대해 드릴게요.</span></p>
+        <button type="button" class="btn block share-btn" id="shareBtn" data-cta="done_share">울산 친구에게 알려주기</button>
+        <p class="share-msg" id="shareMsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 진짜 울산 그대로 (assets/bg-2.jpg 가 있으면 배경으로 자동 사용) -->
+<section data-bg="assets/bg-2.jpg" data-pos="62% 50%">
+  <div class="wrap">
+    <!-- 휴대폰에서는 아래 두 덩어리(.scr)가 각각 한 화면 -->
+    <div class="scr scr-sticky">
+      <div class="kicker">게임 속 삼산동</div>
+      <h2 class="display">울산 사람은<br>바로 알아봐요</h2>
+      <p class="sub">“어? 여기 거기잖아!” 소리가 절로 나와요.<br>늘 지나던 길과 건물이 <span style="white-space:nowrap">그 자리에 있어요.</span></p>
+      <div class="grid3">
+        <div class="feat"><div class="n">01</div><h3>제자리</h3><p>도로와 건물이 실제 위치에 있어요.</p></div>
+        <div class="feat"><div class="n">02</div><h3>익숙한 크기</h3><p>눈에 익은 건물이 <span style="white-space:nowrap">눈에 익은 크기로 서 있어요.</span></p></div>
+        <div class="feat"><div class="n">03</div><h3>도로 모양</h3><p>차선과 교차로까지 살려서 <span style="white-space:nowrap">달리는 맛이 달라요.</span></p></div>
+      </div>
+      <p class="form-note shot-soon" id="shotSoon">* 실제 게임 화면은 곧 공개할게요. <span style="white-space:nowrap">조금만 기다려 주세요!</span></p>
+    </div>
+
+    <!-- 미리 보기 화면: 스크린샷(assets/shot-1.jpg)이 생기기 전까지는 숨김 -->
+    <div class="scr scr-sticky is-hidden" id="galleryScr">
+      <div class="kicker gal-kicker">미리 보기</div>
+      <h2 class="display gal-title">개발 중인<br>삼산동 화면</h2>
+      <div class="gallery">
+        <div class="shot"><img src="assets/shot-1.jpg" alt="삼산동 주행 화면" onerror="this.remove()"><div class="ph">게임 스크린샷 1</div><span class="tag">📍 삼산동</span></div>
+        <div class="shot"><img src="assets/shot-2.jpg" alt="게임 속 삼산동 화면" onerror="this.remove()"><div class="ph">게임 스크린샷 2</div></div>
+        <div class="shot"><img src="assets/shot-3.jpg" alt="게임 속 삼산동 화면" onerror="this.remove()"><div class="ph">게임 스크린샷 3</div></div>
+      </div>
+      <p class="form-note" style="margin-top:14px">* 개발 중인 화면이에요. 출시 버전과 다를 수 있어요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 얼리액세스 -->
+<section class="dark scr" data-bg="assets/bg-3.jpg" data-pos="72% 50%">
+  <div class="wrap">
+    <div class="kicker">얼리액세스</div>
+    <h2 class="display">삼산동부터,<br>울산 곳곳으로</h2>
+    <p class="sub">한 동네씩 <span style="white-space:nowrap">넓혀 갈 거예요.</span><br>12월 말 첫 공개 때 <span style="white-space:nowrap">사전등록한 분부터 초대해요.</span></p>
+    <div class="steps">
+      <div class="step"><b>지금</b><h3>사전등록</h3><p>이메일 하나면 끝이에요.</p></div>
+      <div class="step"><b>12월 말</b><h3>초대 메일</h3><p>얼리액세스가 열리면 가장 먼저 보내 드려요.</p></div>
+      <div class="step"><b>PC에서</b><h3>삼산동 달리기</h3><p>늘 지나던 길을 직접 운전해 보세요.</p></div>
+    </div>
+    <a class="btn" href="#register" data-cta="mid_cta">얼리액세스 사전등록하기</a>
+  </div>
+</section>
+
+<!-- B2B -->
+<section class="b2b" id="b2b" data-bg="assets/bg-4.jpg" data-pos="62% 50%">
+  <div class="wrap b2b-grid">
+    <div class="scr">
+      <div class="kicker">기관·기업 문의</div>
+      <h2 class="display">울산 도로 환경이<br>필요하신가요?</h2>
+      <p class="sub">울산 토박이 개발팀이 만드는 3D 울산을 <span style="white-space:nowrap">홍보와 실험에 활용하실 수 있습니다.</span><br>현재는 삼산동 일대까지 <span style="white-space:nowrap">구현되어 있습니다.</span></p>
+      <ul class="uses">
+        <li><strong>지역 홍보 콘텐츠</strong><span>시민이 직접 운전해 보는 <span style="white-space:nowrap">체험형 홍보와 영상</span></span></li>
+        <li><strong>행사·축제 체험 부스</strong><span>방문객이 직접 핸들을 잡고 <span style="white-space:nowrap">달려 보는 콘텐츠</span></span></li>
+        <li><strong>자율주행·로봇 실험 환경</strong><span>실도로에 나가기 전, <span style="white-space:nowrap">가상 울산 도로에서 먼저</span></span></li>
+      </ul>
+    </div>
+    <div class="scr">
+    <div class="form-head"><div class="kicker">기관·기업 문의</div><h2 class="display">도입 문의 남기기</h2></div>
+    <form id="b2bForm" novalidate>
+      <label for="org">기관·회사명</label>
+      <input class="input" id="org" name="org" required autocomplete="organization">
+      <label for="name">담당자명</label>
+      <input class="input" id="name" name="name" required autocomplete="name">
+      <label for="contact">연락처 (전화번호 또는 이메일)</label>
+      <input class="input" id="contact" name="contact" required>
+      <label for="interest">관심 분야</label>
+      <select class="input" id="interest" name="interest" required>
+        <option value="">선택해 주세요</option>
+        <option>지역 홍보 콘텐츠</option>
+        <option>행사·축제 체험 부스</option>
+        <option>자율주행·로봇 실험 환경</option>
+        <option>기타</option>
+      </select>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="consent" style="font-weight:400;margin:4px 0 0"><input type="checkbox" name="consent" required> <span>(필수) <button type="button" data-open="privacyB2B">개인정보 수집·이용</button>에 동의합니다.</span></label>
+      <button class="btn block" type="submit" data-cta="b2b_submit">도입 문의하기</button>
+      <div class="msg" role="alert"></div>
+      <div class="done" id="b2bDone"><div class="check">✓</div><h3>문의가 접수되었습니다</h3><p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p></div>
+    </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo-whale.png" alt=""><span>울산<b>곳곳</b></span></a>
+    <div>우다다소프트 · 대표 <span data-co="ceo">이느하</span> · <span style="white-space:nowrap">사업자등록번호 <span data-co="biz">268-04-03902</span></span></div>
+    <div>문의 <a data-co="email" href="mailto:udadasoft@naver.com">udadasoft@naver.com</a> · <a href="privacy.html">개인정보처리방침</a></div>
+    <div style="margin-top:10px">© 2026 UDADASOFT. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#register" data-cta="sticky_cta">사전등록하기</a></div>
+
+<dialog id="privacyB2C">
+  <h3>개인정보 수집·이용 동의 (사전등록)</h3>
+  <p class="dlg-lead">입력하신 이메일은 얼리액세스 안내에만 사용하며, 정식 출시 3개월 후 파기합니다. 출시 소식·이벤트 메일은 별도로 동의하신 경우에만 보내 드립니다.</p>
+  <table>
+    <tr><th>수집 항목</th><td>이메일 주소</td></tr>
+    <tr><th>수집 목적</th><td>얼리액세스 초대 안내</td></tr>
+    <tr><th>보유 기간</th><td>정식 출시 후 3개월 또는 동의 철회 시까지 (이후 지체 없이 파기)</td></tr>
+  </table>
+  <p>동의를 거부할 수 있으며, 거부 시 사전등록이 제한됩니다.</p>
+  <p>만 14세 미만은 사전등록할 수 없습니다.</p>
+  <form method="dialog"><button class="btn block">확인</button></form>
+</dialog>
+<dialog id="marketingB2C">
+  <h3>광고성 정보 수신 동의 (선택)</h3>
+  <p class="dlg-lead">동의하지 않아도 사전등록과 얼리액세스 초대는 그대로 받으실 수 있습니다.</p>
+  <table>
+    <tr><th>수신 내용</th><td>울산곳곳 정식 출시 소식, 업데이트·이벤트 안내</td></tr>
+    <tr><th>수신 방법</th><td>이메일</td></tr>
+    <tr><th>보유 기간</th><td>정식 출시 후 3개월 또는 수신 거부 시까지 (이후 지체 없이 파기)</td></tr>
+  </table>
+  <p>언제든 수신을 거부할 수 있으며, 메일마다 수신 거부 방법을 함께 안내합니다.</p>
+  <form method="dialog"><button class="btn block">확인</button></form>
+</dialog>
+<dialog id="privacyB2B">
+  <h3>개인정보 수집·이용 동의 (도입 문의)</h3>
+  <table>
+    <tr><th>수집 항목</th><td>기관·회사명, 담당자명, 연락처, 관심 분야</td></tr>
+    <tr><th>수집 목적</th><td>도입 문의 응대 및 상담</td></tr>
+    <tr><th>보유 기간</th><td>문의 처리 완료 후 1년 또는 동의 철회 시까지</td></tr>
+  </table>
+  <p>동의를 거부할 수 있으며, 거부 시 문의 접수가 제한됩니다.</p>
+  <form method="dialog"><button class="btn block">확인</button></form>
+</dialog>
+
+<script>
+(function(){
+  var CFG = window.UG_CONFIG;
+
+  // 게임 스크린샷 자동 적용: 파일을 landing/assets 에 넣고 다시 배포하기만 하면 됨 (파일이 없으면 지금 모양 그대로)
+  //  hero.jpg  → 첫 화면 배경
+  //  bg-2.jpg  → '게임 속 삼산동' 화면 배경
+  //  bg-3.jpg  → '얼리액세스' 화면 배경
+  //  bg-4.jpg  → '기관·기업' 화면 배경
+  //  shot-1.jpg(~3) → 숨겨 둔 '미리 보기' 화면이 자동으로 나타남
+  function ifImage(src, ok){ var i = new Image(); i.onload = ok; i.src = src; }
+  // 휴대폰 세로 화면에서는 가로 사진의 가운데 1/4쯤만 보여서, 차가 있는 쪽으로 위치를 옮김
+  ifImage('assets/hero.jpg', function(){ var h = document.getElementById('heroBg'); h.style.setProperty('--hero-img','url(assets/hero.jpg)'); h.style.setProperty('--hero-pos', h.getAttribute('data-pos') || 'center'); });
+  document.querySelectorAll('[data-bg]').forEach(function(el){
+    ifImage(el.getAttribute('data-bg'), function(){ el.style.setProperty('--bg', 'url(' + el.getAttribute('data-bg') + ')'); if (el.getAttribute('data-pos')) { el.style.setProperty('--bg-pos', el.getAttribute('data-pos')); el.style.setProperty('--bg-x', el.getAttribute('data-pos').split(' ')[0]); } el.classList.add('has-bg'); });
+  });
+  ifImage('assets/shot-1.jpg', function(){ document.getElementById('galleryScr').classList.remove('is-hidden'); document.getElementById('shotSoon').classList.add('is-hidden'); });
+  ifImage('assets/bg-2.jpg', function(){ document.getElementById('shotSoon').classList.add('is-hidden'); }); // 스크린샷이 생기면 '곧 공개' 문구 숨김
+
+  // UTM 등 유입 정보 (어떤 광고 소재에서 왔는지 시트에 함께 저장)
+  var qs = new URLSearchParams(location.search);
+  var src = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if(qs.get(k)) src[k]=qs.get(k); });
+  try{ if(Object.keys(src).length) sessionStorage.setItem('ug_src', JSON.stringify(src)); else src = JSON.parse(sessionStorage.getItem('ug_src')||'{}'); }catch(e){}
+
+  // B2B 광고(utm_campaign=meta_b2b...)로 들어오면 첫 화면 대신 '기관·기업' 화면으로 바로 이동 (링크 끝 #b2b 없이도)
+  if (/^meta_b2b/i.test(qs.get('utm_campaign') || '') && !location.hash) {
+    addEventListener('load', function(){ var b = document.getElementById('b2b'); if (b) b.scrollIntoView({behavior:'instant', block:'start'}); });
+  }
+
+  // 광고별 첫 문구 맞춤: 광고 링크의 utm_content(= 메타 광고 이름, 예: A_U9_hometown_C)가 아래 코드로 시작하면
+  // 히어로 제목을 그 광고 이미지 문구와 똑같이 바꿈. 일치하는 게 없으면 기본 문구("우리 동네가 / 게임이 됐다") 그대로.
+  // 새 광고를 만들면 여기에 한 줄 추가하세요. [첫 줄(흰색), 둘째 줄(주황)]
+  var HEADLINES = {
+    'A_U9': ['어? 우리 동네가', '게임에 들어갔네?'],
+    'A_U3': ['여기 울산 어디게?', '정답은 삼산동'],          // 광고: "정답은 아래에 👇" → 랜딩에서 정답 공개
+    'C_W1': ['추운 울산 날씨', '이불 속에서 울산 드라이브'],
+    'C_W8': ['연말 약속 삼산이라고?', '울산곳곳에서 만나자'],
+    'B_S1': ['수능 끝!', '울산 도로에서 신나게 달리자'],
+    'B_S4': ['면허 따기 전에', '게임으로 삼산동부터 한 바퀴'],
+    'B_T1': ['시험 스트레스는', '삼산동 드라이브로 풀자'],   // 당근 15~19세
+    'B_T2': ['겨울방학엔', '게임 속 삼산동으로']           // 당근 15~19세
+  };
+  (function(){
+    var key = String(src.utm_content || '').toUpperCase(), h1 = document.querySelector('.hero h1');
+    var code = Object.keys(HEADLINES).filter(function(k){ return new RegExp('^' + k + '(?![0-9])').test(key); })[0];
+    if (!code || !h1) return;
+    var H = HEADLINES[code];
+    h1.textContent = '';
+    var l1 = document.createElement('span'), l2 = document.createElement('em');
+    l1.textContent = H[0]; l2.textContent = H[1];
+    l1.style.display = l2.style.display = 'block'; l1.style.whiteSpace = l2.style.whiteSpace = 'nowrap';
+    h1.appendChild(l1); h1.appendChild(l2);
+    h1.setAttribute('data-ad', code);
+    // 한 줄에 안 들어가면 글자를 줄여서 두 줄로 맞춤 (광고 이미지와 같은 두 줄 모양 유지)
+    function fit(){
+      h1.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(h1).fontSize), w = h1.clientWidth;
+      while ((l1.scrollWidth > w || l2.scrollWidth > w) && size > 22) { size -= 1; h1.style.fontSize = size + 'px'; }
+    }
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('resize', fit);
+  })();
+
+  // 랜딩 버튼 클릭 추적
+  document.querySelectorAll('[data-cta]').forEach(function(el){
+    el.addEventListener('click', function(){
+      if(el.type === 'submit') return; // 제출은 별도 추적
+      ugTrack('trackCustom','CTAClick',{position: el.dataset.cta});
+      if(el.getAttribute('href') === '#register'){ setTimeout(function(){ var i=document.querySelector('#b2cForm input[type=email]'); i && i.focus({preventScroll:true}); }, 450); }
+    });
+  });
+
+  // 동의 내용 모달
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click', function(){ var d=document.getElementById(b.dataset.open); d.showModal ? d.showModal() : alert(d.innerText); });
+  });
+
+  // Netlify 배지 크기를 재서 그만큼 자리를 비움 (배지가 늦게 뜨거나, 사라지거나, 크기가 바뀌어도 따라감)
+  (function(){
+    var root = document.documentElement, ro;
+    function sync(){
+      var f = document.getElementById('nl-badge-frame'), h = 0, w = 0;
+      if (f && getComputedStyle(f).display !== 'none' && getComputedStyle(f).visibility !== 'hidden') {
+        var r = f.getBoundingClientRect();
+        if (r.width && r.height) { h = Math.max(0, Math.round(innerHeight - r.top)); w = Math.max(0, Math.round(innerWidth - r.left)); }
+      } else if (!f && root.style.getPropertyValue('--bb') && document.readyState !== 'complete') return; // 아직 배지가 안 붙었으면 기본값 유지
+      root.style.setProperty('--bb', h + 'px'); root.style.setProperty('--bw', w + 'px');
+      if (f && window.ResizeObserver && !ro) { ro = new ResizeObserver(sync); ro.observe(f); }
+    }
+    new MutationObserver(sync).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['style','class']});
+    addEventListener('resize', sync); addEventListener('load', function(){ setTimeout(sync, 1500); });
+    sync();
+  })();
+
+  // 풀페이지 스크롤: 글자 입력칸에 커서가 있는 동안은 당기기를 잠시 끔 (키보드가 올라오며 화면 높이가 바뀌어도 튀지 않게)
+  (function(){
+    var root = document.documentElement, timer;
+    function isTyping(el){ return el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|hidden)$/.test(el.type))); }
+    document.addEventListener('focusin', function(e){ if (isTyping(e.target)) { clearTimeout(timer); root.classList.add('nosnap'); } });
+    document.addEventListener('focusout', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){ if (!isTyping(document.activeElement)) root.classList.remove('nosnap'); }, 400); // 키보드가 내려갈 시간
+    });
+  })();
+
+  // 모바일 하단 고정 버튼: 첫 화면 폼, 얼리액세스 버튼, 기관·기업 섹션이 모두 안 보일 때만 (버튼 두 개가 겹쳐 보이지 않게)
+  var sticky = document.getElementById('sticky');
+  var hideWhen = [document.getElementById('register'), document.querySelector('[data-cta="mid_cta"]'), document.getElementById('b2b')];
+  if('IntersectionObserver' in window){
+    var seen = new Set([hideWhen[0]]);
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      sticky.classList.toggle('show', seen.size === 0 && !window.UG_DONE);
+    });
+    hideWhen.forEach(function(el){ if(el) io.observe(el); });
+  }
+
+  function send(type, data){
+    var body = new URLSearchParams(Object.assign({type:type, page:location.href.split('?')[0], ua:navigator.userAgent, ts:new Date().toISOString()}, src, data));
+    if(!CFG.ENDPOINT){ console.warn('[울산곳곳] ENDPOINT 미설정: 데이터가 저장되지 않았습니다', Object.fromEntries(body)); return Promise.resolve(); }
+    // 구글 Apps Script는 응답까지 2~4초 걸려서, 1.2초 안에 네트워크 오류가 없으면 먼저 완료 화면을 보여줌.
+    // keepalive: 화면이 바뀌거나 사용자가 앱으로 돌아가도 저장 요청은 끝까지 전송됨
+    var req = fetch(CFG.ENDPOINT, {method:'POST', mode:'no-cors', body:body, keepalive:true});
+    return Promise.race([req, new Promise(function(ok){ setTimeout(ok, 1200); })]);
+  }
+  function err(form, t){ var m=form.querySelector('.msg'); m.textContent=t; m.className='msg err'; }
+  function clearErr(form){ var m=form.querySelector('.msg'); m.className='msg'; }
+
+  // B2C: 이메일 사전등록
+  var f1 = document.getElementById('b2cForm');
+  f1.addEventListener('submit', function(e){
+    e.preventDefault(); clearErr(f1);
+    if(f1.website.value) return;
+    var email = f1.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err(f1,'이메일 주소를 다시 확인해 주세요.');
+    if(!f1.consent.checked) return err(f1,'만 14세 이상인지 확인하고 동의해 주세요.');
+    var btn = f1.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '등록 중…';
+    send('b2c', {email:email, marketing: f1.marketing.checked ? 'Y' : 'N'}).then(function(){
+      ugTrack('track','Lead',{content_name:'b2c_preregister'});
+      window.UG_DONE = true; sticky.classList.remove('show');
+      f1.style.display='none';
+      document.getElementById('b2cDone').style.display='block';
+      document.querySelector('.hero').classList.add('is-done');
+    }).catch(function(){ btn.disabled=false; btn.textContent='사전등록하기'; err(f1,'잠시 후 다시 시도해 주세요.'); });
+  });
+
+  // 등록 완료 후 "울산 친구에게 알려주기": 휴대폰 공유 창(카카오톡·인스타 DM·문자 등) → 안 되면 링크 복사 → 그것도 안 되면 링크를 보여줌
+  // 공유 링크에는 utm_source=share 를 붙여서, 시트에서 "친구 공유로 들어온 등록"을 따로 셀 수 있게 함
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var msg = document.getElementById('shareMsg');
+    var url = location.origin + location.pathname + '?utm_source=share&utm_medium=referral&utm_campaign=friend_share';
+    var text = '울산 토박이들이 만드는 PC 드라이빙 게임 울산곳곳, 첫 동네는 삼산동! 12월 말 얼리액세스 사전등록 중이래.';
+    ugTrack('trackCustom','Share',{method:'start'});
+    function shown(t){ msg.textContent = t; }
+    function fallbackCopy(){
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text + '\n' + url).then(function(){ shown('링크를 복사했어요. 카카오톡이나 DM에 붙여 넣어 주세요.'); ugTrack('trackCustom','Share',{method:'copy'}); }, manual);
+      } else manual();
+    }
+    function manual(){ var i=msg.parentNode.querySelector('.share-link'); if(!i){ i=document.createElement('input'); i.className='input share-link'; i.readOnly=true; i.value=url; i.style.marginTop='8px'; i.style.fontSize='13px'; msg.parentNode.appendChild(i); } i.focus(); i.select(); shown('아래 링크를 길게 눌러 복사해 주세요.'); }
+    if (navigator.share) {
+      navigator.share({title:'울산곳곳', text:text, url:url}).then(function(){ ugTrack('trackCustom','Share',{method:'native'}); }).catch(function(e){ if (e && e.name === 'AbortError') return; fallbackCopy(); });
+    } else fallbackCopy();
+  });
+
+  // B2B: 도입 문의
+  var f2 = document.getElementById('b2bForm');
+  f2.addEventListener('submit', function(e){
+    e.preventDefault(); clearErr(f2);
+    if(f2.website.value) return;
+    var d = {org:f2.org.value.trim(), name:f2.name.value.trim(), contact:f2.contact.value.trim(), interest:f2.interest.value};
+    if(!d.org || !d.name || !d.contact || !d.interest) return err(f2,'모든 항목을 입력해 주세요.');
+    if(!f2.consent.checked) return err(f2,'개인정보 수집·이용에 동의해 주세요.');
+    var btn = f2.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '접수 중…';
+    send('b2b', d).then(function(){
+      ugTrack('track','Contact',{content_name:'b2b_inquiry', interest:d.interest});
+      Array.prototype.forEach.call(f2.children, function(c){ if(c.id!=='b2bDone') c.style.display='none'; });
+      document.getElementById('b2bDone').style.display='block';
+    }).catch(function(){ btn.disabled=false; btn.textContent='도입 문의하기'; err(f2,'잠시 후 다시 시도해 주세요.'); });
+  });
+})();
+</script>
+</body>
+</html>
