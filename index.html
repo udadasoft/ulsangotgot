@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- GitHub Pages는 _headers를 못 읽어서, Netlify 보안 헤더 대신 아래 두 가지로 같은 효과를 냄 -->
+<!-- 다른 사이트로 이동할 때 전체 주소(UTM 등) 대신 도메인만 전달 -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+/* 클릭재킹 방지: 다른 사이트가 이 페이지를 프레임 안에 넣으면 이 페이지로 빠져나오고, 그게 막혀 있으면 화면을 숨김 */
+if (window.top !== window.self) {
+  try { window.top.location = window.self.location.href; }
+  catch (e) { document.documentElement.style.display = 'none'; }
+}
+</script>
 <title>울산곳곳 | 우리 동네가 게임이 됐다 · PC 드라이빙 게임</title>
 <meta name="description" content="울산 토박이들이 울산을 그대로 게임 속에 옮기고 있는 PC 드라이빙 게임. 첫 동네는 삼산동이에요. 지금 사전등록하면 12월 말 얼리액세스에 초대해 드려요.">
 <meta property="og:title" content="울산곳곳 | 우리 동네가 게임이 됐다">
