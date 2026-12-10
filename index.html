@@ -14,9 +14,9 @@ if (window.top !== window.self) {
 }
 </script>
 <title>울산곳곳 | 우리 동네가 게임이 됐다 · PC 드라이빙 게임</title>
-<meta name="description" content="울산 토박이들이 울산을 그대로 게임 속에 옮기고 있는 PC 드라이빙 게임. 첫 동네는 삼산동이에요. 비공개 테스터를 모집하고 있어요. 신청 순서대로 초대하며, 1차 테스트는 12월 말에 시작해요.">
+<meta name="description" content="울산 토박이들이 울산을 그대로 게임 속에 옮기고 있는 PC 드라이빙 게임. 첫 동네는 삼산동이에요. 지금 개발하고 있어요. 이메일을 남기면 스팀 페이지가 열릴 때 알려 드려요.">
 <meta property="og:title" content="울산곳곳 | 우리 동네가 게임이 됐다">
-<meta property="og:description" content="울산 토박이들이 만드는 PC 드라이빙 게임, 첫 동네는 삼산동. 비공개 테스터 모집 중, 1차 테스트는 12월 말 시작">
+<meta property="og:description" content="울산 토박이들이 만드는 PC 드라이빙 게임, 첫 동네는 삼산동. 지금 개발 중, 스팀 페이지가 열리면 이메일로 알려 드려요">
 <meta property="og:url" content="https://udadasoft.github.io/ulsangotgot/">
 <meta property="og:image" content="https://udadasoft.github.io/ulsangotgot/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -123,7 +123,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .done .check{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
 .done h3{margin:0 0 4px;font-size:20px}
 .done p{margin:0;color:var(--muted);font-size:14px}
-/* 테스터 신청 완료 화면: 체크 아이콘과 제목을 한 줄에 (첫 화면 높이를 넘지 않도록 촘촘하게) */
+/* 스팀 오픈 알림 신청 완료 화면: 체크 아이콘과 제목을 한 줄에 (첫 화면 높이를 넘지 않도록 촘촘하게) */
 #b2cDone{padding:6px 4px}
 #b2cDone .done-head{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
 #b2cDone .check{width:32px;height:32px;font-size:18px;margin:0;flex:none}
@@ -231,12 +231,12 @@ footer a{color:#c9d6e4}
   /* 아래 여백은 Netlify 배지 높이(--bb)보다 항상 크게 → 배지가 버튼·폼·체크박스를 가리지 않음 */
   .hero,.scr{min-height:var(--sh);display:flex;flex-direction:column;justify-content:flex-start;padding-top:var(--top);padding-bottom:max(var(--pad),calc(var(--bb,0px) + 6px))}
   .hero{padding-top:calc(68px + var(--top) * .5);padding-bottom:max(clamp(20px,4svh,40px),calc(var(--bb,0px) + 6px))}  /* 위쪽 로고 줄(68px) 아래부터 */
-  /* 히어로: 제목·설명은 위에, 테스터 신청 상자는 화면 아래에 붙임.
+  /* 히어로: 제목·설명은 위에, 알림 신청 상자는 화면 아래에 붙임.
      짧은 폰은 설명과 상자 사이가 좁고(최소 26px), 긴 폰일수록 그 사이가 넓어짐 */
   .hero > .wrap{flex:1;display:flex;flex-direction:column}
   .hero .eyebrow{align-self:flex-start}
   .hero .hero-form{margin-top:auto}
-  /* 비공개 테스트 화면도 같은 방식: 단계 카드는 위에, 신청 버튼은 화면 아래에 (폭은 첫 화면 버튼처럼 꽉 차게) */
+  /* 개발 소식 화면도 같은 방식: 단계 카드는 위에, 신청 버튼은 화면 아래에 (폭은 첫 화면 버튼처럼 꽉 차게) */
   section.dark.scr{padding-bottom:max(clamp(20px,4svh,40px),calc(var(--bb,0px) + 6px))}
   section.dark.scr > .wrap{flex:1;display:flex;flex-direction:column}
   section.dark.scr .btn{margin-top:auto;align-self:stretch}
@@ -363,16 +363,16 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
       <form id="b2cForm" novalidate>
         <div class="row">
           <input class="input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" required aria-label="이메일 주소">
-          <button class="btn" type="submit" data-cta="hero_submit">테스터 신청하기</button>
+          <button class="btn" type="submit" data-cta="hero_submit">스팀 오픈 알림 받기</button>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="consent" required> <span>(필수) 만 14세 이상이며, <button type="button" data-open="privacyB2C">개인정보 수집·이용</button>에 동의합니다.</span></label>
-        <label class="consent consent-opt"><input type="checkbox" name="marketing"> <span>(선택) <button type="button" data-open="marketingB2C">광고성 정보 수신</button>에 동의합니다.</span></label>
+        <label class="consent consent-opt"><input type="checkbox" name="marketing" required> <span>(필수) <button type="button" data-open="marketingB2C">울산곳곳 소식(광고성 정보) 수신</button>에 동의합니다.</span></label>
         <div class="msg" role="alert"></div>
       </form>
       <div class="done" id="b2cDone">
-        <div class="done-head"><div class="check">✓</div><h3>테스터 신청 완료!</h3></div>
-        <p>신청 순서대로 비공개 테스트에 초대해요. 1차 테스트는 <span style="white-space:nowrap">12월 말에 시작하고,</span> 차례가 되면 <span style="white-space:nowrap">이메일로 안내해 드릴게요.</span></p>
+        <div class="done-head"><div class="check">✓</div><h3>알림 신청 완료!</h3></div>
+        <p>스팀 페이지가 열리면 <span style="white-space:nowrap">이메일로 바로 알려 드릴게요.</span><br>열심히 만들고 있으니 <span style="white-space:nowrap">조금만 기다려 주세요!</span></p>
         <button type="button" class="btn block share-btn" id="shareBtn" data-cta="done_share">울산 친구에게 알려주기</button>
         <p class="share-msg" id="shareMsg" role="status"></p>
       </div>
@@ -410,18 +410,18 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   </div>
 </section>
 
-<!-- 비공개 테스트 -->
+<!-- 개발 소식 -->
 <section class="dark scr" data-bg="assets/bg-3.jpg" data-pos="72% 50%">
   <div class="wrap">
-    <div class="kicker">비공개 테스트</div>
+    <div class="kicker">지금 개발 중</div>
     <h2 class="display">삼산동부터,<br>울산 곳곳으로</h2>
-    <p class="sub">한 동네씩 <span style="white-space:nowrap">넓혀 갈 거예요.</span><br>먼저 달려 보고 의견을 들려줄 <span style="white-space:nowrap">테스터를 모집해요.</span></p>
+    <p class="sub">한 동네씩 <span style="white-space:nowrap">넓혀 갈 거예요.</span><br>스팀 페이지가 열리면 <span style="white-space:nowrap">이메일로 알려 드릴게요.</span></p>
     <div class="steps">
-      <div class="step"><b>지금</b><h3>테스터 신청</h3><p>이메일 하나면 끝이에요.</p></div>
-      <div class="step"><b>12월 말부터</b><h3>순차 초대</h3><p>신청 순서대로, 차례가 되면 이메일로 안내해 드려요.</p></div>
-      <div class="step"><b>PC에서</b><h3>삼산동 달리기</h3><p>늘 지나던 길을 달려 보고 의견을 들려주세요.</p></div>
+      <div class="step"><b>지금</b><h3>삼산동 만드는 중</h3><p>개발 모습은 인스타그램 @udadasoftkr에 올려요.</p></div>
+      <div class="step"><b>준비되면</b><h3>스팀 페이지 오픈</h3><p>열리는 날 이메일로 바로 알려 드려요.</p></div>
+      <div class="step"><b>PC에서</b><h3>삼산동 달리기</h3><p>스팀에서 찜해 두고, 늘 지나던 길을 달려 보세요.</p></div>
     </div>
-    <a class="btn" href="#register" data-cta="mid_cta">비공개 테스터 신청하기</a>
+    <a class="btn" href="#register" data-cta="mid_cta">스팀 오픈 알림 받기</a>
   </div>
 </section>
 
@@ -475,25 +475,25 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#register" data-cta="sticky_cta">테스터 신청하기</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#register" data-cta="sticky_cta">스팀 오픈 알림 받기</a></div>
 
 <dialog id="privacyB2C">
-  <h3>개인정보 수집·이용 동의 (테스터 신청)</h3>
-  <p class="dlg-lead">입력하신 이메일은 비공개 테스트 안내에만 사용하며, 정식 출시 3개월 후 파기합니다. 출시 소식·이벤트 메일은 별도로 동의하신 경우에만 보내 드립니다.</p>
+  <h3>개인정보 수집·이용 동의 (스팀 오픈 알림 신청)</h3>
+  <p class="dlg-lead">입력하신 이메일은 스팀 페이지 오픈 알림 등 울산곳곳 소식을 보내 드리는 데에만 사용하며, 정식 출시 3개월 후 파기합니다.</p>
   <table>
     <tr><th>수집 항목</th><td>이메일 주소</td></tr>
-    <tr><th>수집 목적</th><td>비공개 테스트 초대 안내</td></tr>
+    <tr><th>수집 목적</th><td>스팀 페이지 오픈 알림, 울산곳곳 출시·테스트·업데이트 소식, 이벤트 안내</td></tr>
     <tr><th>보유 기간</th><td>정식 출시 후 3개월 또는 동의 철회 시까지 (이후 지체 없이 파기)</td></tr>
   </table>
-  <p>동의를 거부할 수 있으며, 거부 시 테스터 신청이 제한됩니다.</p>
-  <p>만 14세 미만은 테스터로 신청할 수 없습니다.</p>
+  <p>동의를 거부할 수 있으며, 거부 시 알림 신청이 제한됩니다.</p>
+  <p>만 14세 미만은 신청할 수 없습니다.</p>
   <form method="dialog"><button class="btn block">확인</button></form>
 </dialog>
 <dialog id="marketingB2C">
-  <h3>광고성 정보 수신 동의 (선택)</h3>
-  <p class="dlg-lead">동의하지 않아도 테스터 신청과 비공개 테스트 초대는 그대로 받으실 수 있습니다.</p>
+  <h3>울산곳곳 소식(광고성 정보) 수신 동의</h3>
+  <p class="dlg-lead">스팀 오픈 알림 등 소식 메일은 광고성 정보에 해당해, 수신에 동의하셔야 보내 드릴 수 있습니다.</p>
   <table>
-    <tr><th>수신 내용</th><td>울산곳곳 정식 출시 소식, 업데이트·이벤트 안내</td></tr>
+    <tr><th>수신 내용</th><td>스팀 페이지 오픈 알림, 울산곳곳 출시·테스트·업데이트 소식, 이벤트 안내</td></tr>
     <tr><th>수신 방법</th><td>이메일</td></tr>
     <tr><th>보유 기간</th><td>정식 출시 후 3개월 또는 수신 거부 시까지 (이후 지체 없이 파기)</td></tr>
   </table>
@@ -518,7 +518,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   // 게임 스크린샷 자동 적용: 파일을 landing/assets 에 넣고 다시 배포하기만 하면 됨 (파일이 없으면 지금 모양 그대로)
   //  hero.jpg  → 첫 화면 배경
   //  bg-2.jpg  → '게임 속 삼산동' 화면 배경
-  //  bg-3.jpg  → '비공개 테스트' 화면 배경
+  //  bg-3.jpg  → '지금 개발 중' 화면 배경
   //  bg-4.jpg  → '기관·기업' 화면 배경
   //  shot-1.jpg(~3) → 숨겨 둔 '미리 보기' 화면이 자동으로 나타남
   function ifImage(src, ok){ var i = new Image(); i.onload = ok; i.src = src; }
@@ -618,7 +618,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
     });
   })();
 
-  // 모바일 하단 고정 버튼: 첫 화면 폼, 비공개 테스트 버튼, 기관·기업 섹션이 모두 안 보일 때만 (버튼 두 개가 겹쳐 보이지 않게)
+  // 모바일 하단 고정 버튼: 첫 화면 폼, 개발 소식 화면 버튼, 기관·기업 섹션이 모두 안 보일 때만 (버튼 두 개가 겹쳐 보이지 않게)
   var sticky = document.getElementById('sticky');
   var hideWhen = [document.getElementById('register'), document.querySelector('[data-cta="mid_cta"]'), document.getElementById('b2b')];
   if('IntersectionObserver' in window){
@@ -641,7 +641,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   function err(form, t){ var m=form.querySelector('.msg'); m.textContent=t; m.className='msg err'; }
   function clearErr(form){ var m=form.querySelector('.msg'); m.className='msg'; }
 
-  // B2C: 이메일로 테스터 신청
+  // B2C: 이메일로 스팀 오픈 알림 신청
   var f1 = document.getElementById('b2cForm');
   f1.addEventListener('submit', function(e){
     e.preventDefault(); clearErr(f1);
@@ -649,6 +649,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
     var email = f1.email.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err(f1,'이메일 주소를 다시 확인해 주세요.');
     if(!f1.consent.checked) return err(f1,'만 14세 이상인지 확인하고 동의해 주세요.');
+    if(!f1.marketing.checked) return err(f1,'울산곳곳 소식 수신에 동의해 주세요.');
     var btn = f1.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '신청 중…';
     send('b2c', {email:email, marketing: f1.marketing.checked ? 'Y' : 'N'}).then(function(){
       ugTrack('track','Lead',{content_name:'b2c_preregister'});
@@ -656,7 +657,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
       f1.style.display='none';
       document.getElementById('b2cDone').style.display='block';
       document.querySelector('.hero').classList.add('is-done');
-    }).catch(function(){ btn.disabled=false; btn.textContent='테스터 신청하기'; err(f1,'잠시 후 다시 시도해 주세요.'); });
+    }).catch(function(){ btn.disabled=false; btn.textContent='스팀 오픈 알림 받기'; err(f1,'잠시 후 다시 시도해 주세요.'); });
   });
 
   // 등록 완료 후 "울산 친구에게 알려주기": 휴대폰 공유 창(카카오톡·인스타 DM·문자 등) → 안 되면 링크 복사 → 그것도 안 되면 링크를 보여줌
@@ -664,7 +665,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   document.getElementById('shareBtn').addEventListener('click', function(){
     var msg = document.getElementById('shareMsg');
     var url = location.origin + location.pathname + '?utm_source=share&utm_medium=referral&utm_campaign=friend_share';
-    var text = '울산 토박이들이 만드는 PC 드라이빙 게임 울산곳곳, 첫 동네는 삼산동! 지금 비공개 테스터 모집 중이래.';
+    var text = '울산 토박이들이 만드는 PC 드라이빙 게임 울산곳곳, 첫 동네는 삼산동! 스팀 페이지 열리면 알림 받을 수 있대.';
     ugTrack('trackCustom','Share',{method:'start'});
     function shown(t){ msg.textContent = t; }
     function fallbackCopy(){
