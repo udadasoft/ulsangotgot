@@ -13,16 +13,16 @@ if (window.top !== window.self) {
   catch (e) { document.documentElement.style.display = 'none'; }
 }
 </script>
-<title>울산곳곳 | 우리 동네가 게임이 됐다 · PC 드라이빙 게임</title>
-<meta name="description" content="울산 토박이들이 울산을 그대로 게임 속에 옮기고 있는 PC 드라이빙 게임. 첫 동네는 삼산동이에요. 지금 개발하고 있어요. 이메일을 남기면 스팀 페이지가 열릴 때 알려 드려요.">
-<meta property="og:title" content="울산곳곳 | 우리 동네가 게임이 됐다">
-<meta property="og:description" content="울산 토박이들이 만드는 PC 드라이빙 게임, 첫 동네는 삼산동. 지금 개발 중, 스팀 페이지가 열리면 이메일로 알려 드려요">
+<title>+82 레이서: 울산 | 울산을 신나게 달리는 PC 레이싱 게임</title>
+<meta name="description" content="울산 토박이 3인 개발팀 우다다소프트가 만드는 PC 레이싱 게임 +82 레이서: 울산(구 울산곳곳). 첫 무대는 삼산동이에요. 1월 스팀 무료 데모 공개를 목표로 준비하고 있어요. 이메일을 남기면 공개될 때 알려 드려요.">
+<meta property="og:title" content="+82 레이서: 울산 | 울산을 신나게 달린다">
+<meta property="og:description" content="울산 토박이 3인이 만드는 PC 레이싱 게임(구 울산곳곳). 1월 스팀 무료 데모 공개 목표, 이메일로 알림 받기">
 <meta property="og:url" content="https://udadasoft.github.io/ulsangotgot/">
 <meta property="og:image" content="https://udadasoft.github.io/ulsangotgot/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0A2A4A">
+<meta name="theme-color" content="#0A0F2E">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,8 +66,10 @@ if (/\.netlify\.app$/.test(location.hostname)) {
 
 <style>
 :root{
-  --navy:#0A2A4A; --navy2:#0E3A63; --orange:#FF6B2C; --orange-d:#E8551A;
-  --sky:#3FB8E8; --cream:#FFF6EC; --ink:#0A2A4A; --muted:#5B6B7E; --line:#E7DDCF;
+  /* 로고 색: 빨강 #FC003E → 보라 #822FC3 → 파랑 #0048F1, 은색 #DEE1E7 */
+  --navy:#0A0F2E; --navy2:#141B47; --red:#FC003E; --red-d:#D60035; --purple:#822FC3; --blue:#0048F1;
+  --grad:linear-gradient(100deg,#FC003E 0%,#822FC3 55%,#0048F1 100%);
+  --cream:#F3F5F9; --ink:#0A0F2E; --muted:#5A6478; --line:#DDE1EA;
   --radius:18px;
 }
 *{box-sizing:border-box}
@@ -84,21 +86,24 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
 .brand img{height:40px;width:auto;display:block}
 .brand span{font-family:"Black Han Sans",sans-serif;font-size:22px;position:relative;top:2px} /* 블랙한산스가 위로 떠 있어 고래 중심에 맞춤 */
-.brand b{color:var(--orange);font-weight:400}
+.brand b{color:var(--red);font-weight:400}
+.top .maker{color:#fff;opacity:.8;font-size:13px;font-weight:800;letter-spacing:1.5px;text-decoration:none}
 .top .b2b-link{color:#fff;opacity:.85;font-size:14px;font-weight:600;text-decoration:none;border:1px solid #ffffff55;padding:7px 12px;border-radius:999px}
 
 /* hero */
 .hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;padding:110px 0 64px}
 .hero-bg{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(10,42,74,.80) 0%,rgba(10,42,74,.70) 40%,rgba(10,42,74,.30) 58%,rgba(10,42,74,.92) 100%),
-  var(--hero-img, radial-gradient(120% 80% at 50% 38%, #FF6B2C 0 12%, #c95a33 18%, #0E3A63 46%, #0A2A4A 70%));
+  linear-gradient(180deg,rgba(10,15,46,.80) 0%,rgba(10,15,46,.70) 40%,rgba(10,15,46,.30) 58%,rgba(10,15,46,.92) 100%),
+  var(--hero-img, radial-gradient(120% 80% at 50% 38%, #FC003E 0 10%, #822FC3 20%, #141B47 46%, #0A0F2E 70%));
   background-size:cover;background-position:center,var(--hero-pos,center)}
 .hero-road{position:absolute;left:50%;bottom:-10px;width:900px;max-width:none;transform:translateX(-50%);opacity:.9}
 .hero .wrap{position:relative}
 .eyebrow{display:inline-flex;gap:6px;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.2px;background:#ffffff1f;border:1px solid #ffffff33;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px #FF6B2C44}
-.hero h1{font-size:clamp(40px,10vw,76px);margin:18px 0 14px}
-.hero h1 em{font-style:normal;color:var(--orange)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #FC003E44}
+.hero h1{margin:16px 0 0;line-height:0}
+.hero-logo{display:block;width:clamp(190px,50vw,330px);height:auto;filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))}
+.hero .tagline{font-size:clamp(30px,8.2vw,58px);margin:12px 0 14px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hero .tagline em{font-style:normal;color:#FF2D5A}  /* 어두운 사진 위에서 잘 읽히게 로고 빨강보다 한 톤 밝게 */
 .hero p.lead{font-size:clamp(16px,4.2vw,19px);opacity:.92;max-width:560px;margin:0 0 26px}
 
 /* forms */
@@ -107,20 +112,20 @@ a{color:inherit}
 .input{width:100%;font:inherit;font-size:16px;padding:15px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
 .input:focus{border-color:var(--navy)}
 select.input{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
-.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:15px 20px;background:var(--orange);color:#fff;cursor:pointer;white-space:nowrap;transition:background .15s,transform .05s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn:hover{background:var(--orange-d)}
+.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;padding:15px 20px;background:var(--grad);color:#fff;cursor:pointer;white-space:nowrap;transition:background .15s,transform .05s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.1)}
 .btn:active{transform:translateY(1px)}
 .btn[disabled]{opacity:.6;cursor:wait}
 .btn.block{width:100%}
 .consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
-.consent input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--orange)}
+.consent input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--red)}
 .consent button{all:unset;cursor:pointer;text-decoration:underline;color:var(--ink)}
 .consent-opt{margin-top:6px}
 .form-note{font-size:13px;color:var(--muted);margin:10px 2px 0}
 .msg{display:none;font-size:14px;font-weight:600;margin-top:10px;padding:10px 12px;border-radius:10px}
-.msg.err{display:block;background:#FFECE4;color:#B23A0A}
+.msg.err{display:block;background:#FFE6EC;color:#B0002C}
 .done{display:none;text-align:center;padding:14px 6px}
-.done .check{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
+.done .check{width:52px;height:52px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 10px}
 .done h3{margin:0 0 4px;font-size:20px}
 .done p{margin:0;color:var(--muted);font-size:14px}
 /* 스팀 오픈 알림 신청 완료 화면: 체크 아이콘과 제목을 한 줄에 (첫 화면 높이를 넘지 않도록 촘촘하게) */
@@ -129,10 +134,10 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 #b2cDone .check{width:32px;height:32px;font-size:18px;margin:0;flex:none}
 #b2cDone h3{margin:0}
 /* 화면이 낮은 폰: 등록을 마친 뒤에는 히어로 설명을 숨겨 완료 화면이 첫 화면 안에 들어가게 */
-@media (max-width:760px) and (max-height:680px){ .hero.is-done .lead{display:none} .hero.is-done h1{margin-bottom:16px} }
+@media (max-width:760px) and (max-height:680px){ .hero.is-done .lead{display:none} .hero.is-done .tagline{margin-bottom:16px} }
 /* 등록 완료 후 공유 버튼: 주황 CTA보다 한 단계 차분하게 (남색 테두리) */
 .done .share-btn{margin-top:14px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);font-size:16px;padding:12px 16px}
-.done .share-btn:hover{background:var(--cream)}
+.done .share-btn:hover{background:var(--cream);filter:none}
 .done .share-msg{min-height:0;margin-top:6px;font-size:13px;color:var(--navy);font-weight:600}
 .done .share-msg:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -140,12 +145,12 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 
 /* sections */
 section{padding:72px 0}
-.kicker{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--orange)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.3px;color:var(--red)}
 h2{font-size:clamp(28px,7vw,44px);margin:8px 0 14px}
 .sub{color:var(--muted);font-size:17px;max-width:640px;margin:0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
 .feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-.feat .n{font-family:"Black Han Sans",sans-serif;color:var(--orange);font-size:28px}
+.feat .n{font-family:"Black Han Sans",sans-serif;color:var(--red);font-size:28px}
 .feat h3{margin:6px 0 6px;font-size:19px}
 .feat p{margin:0;color:var(--muted);font-size:15px}
 @media (max-width:760px){ .grid3{grid-template-columns:1fr} }
@@ -154,15 +159,15 @@ h2{font-size:clamp(28px,7vw,44px);margin:8px 0 14px}
 .shot{border-radius:var(--radius);overflow:hidden;background:var(--navy2);aspect-ratio:16/10;position:relative}
 .shot:first-child{grid-row:span 2;aspect-ratio:auto}
 .shot img{width:100%;height:100%;object-fit:cover}
-.shot .ph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff88;font-size:14px;font-weight:600;background:repeating-linear-gradient(135deg,#0E3A63 0 14px,#103f6b 14px 28px)}
-.shot .tag{position:absolute;left:12px;bottom:12px;background:#0A2A4Acc;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
+.shot .ph{position:absolute;inset:0;display:grid;place-items:center;color:#ffffff88;font-size:14px;font-weight:600;background:repeating-linear-gradient(135deg,#141B47 0 14px,#18205a 14px 28px)}
+.shot .tag{position:absolute;left:12px;bottom:12px;background:#0A0F2Ecc;color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px}
 @media (max-width:760px){ .gallery{grid-template-columns:1fr;grid-template-rows:none} .shot:first-child{grid-row:auto;aspect-ratio:16/10} }
 
 .dark{background:var(--navy);color:#fff}
 .dark .sub{color:#c9d6e4}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 30px;counter-reset:s}
 .step{background:#ffffff10;border:1px solid #ffffff22;border-radius:var(--radius);padding:22px}
-.step b{display:block;font-size:13px;color:var(--orange);letter-spacing:1px;margin-bottom:6px}
+.step b{display:block;font-size:13px;color:var(--red);letter-spacing:1px;margin-bottom:6px}
 .step h3{margin:0 0 4px;font-size:19px}
 .step p{margin:0;color:#c9d6e4;font-size:15px}
 @media (max-width:760px){ .steps{grid-template-columns:1fr} }
@@ -177,7 +182,22 @@ h2{font-size:clamp(28px,7vw,44px);margin:8px 0 14px}
 .b2b label{font-size:13px;font-weight:700;margin-bottom:-4px}
 @media (max-width:860px){ .b2b-grid{grid-template-columns:1fr} }
 
-footer{background:#071d34;color:#9fb1c5;font-size:13px;padding:36px 0 110px}
+/* 무료 데모 소개 (숫자 타일) */
+.demo h2 em{font-style:normal;color:#FF2D5A}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:620px}
+.stat{background:rgba(10,15,46,.72);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:22px 10px 18px;text-align:center}
+.stat b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(34px,10vw,52px);line-height:1;
+  background:linear-gradient(100deg,#FF2D5A 0%,#B05CFF 55%,#4A86FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:10px;font-size:14px;font-weight:700;color:#fff}
+.demo .fine{margin-top:16px}
+/* 휴대폰: 제목은 위, 숫자 타일은 화면 아래(하단 고정 버튼 바로 위)에 붙여 가운데로 차 사진이 보이게 */
+@media (max-width:760px){
+  #demo > .wrap{flex:1;display:flex;flex-direction:column}
+  #demo .stats{margin-top:auto;gap:10px}
+}
+@media (max-width:760px) and (min-height:740px){ .stat{padding:28px 8px 22px} }
+
+footer{background:#060920;color:#9fb1c5;font-size:13px;padding:36px 0 110px}
 footer .brand{color:#fff;margin-bottom:12px}
 footer a{color:#c9d6e4}
 
@@ -186,7 +206,7 @@ footer a{color:#c9d6e4}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px calc(16px + var(--bw,0px)) calc(12px + env(safe-area-inset-bottom)) 16px;transform:translateY(130%);transition:transform .25s;pointer-events:none}
 .sticky .btn{padding-left:12px;padding-right:12px}
 .sticky.show{transform:none}
-.sticky .btn{width:100%;pointer-events:auto;box-shadow:0 8px 24px #0A2A4A55,0 2px 6px #0A2A4A33}
+.sticky .btn{width:100%;pointer-events:auto;box-shadow:0 8px 24px #0A0F2E55,0 2px 6px #0A0F2E33}
 @media (min-width:861px){ .sticky{display:none} }
 
 /* 스크린샷이 생기기 전까지 숨기는 화면 */
@@ -196,21 +216,21 @@ footer a{color:#c9d6e4}
 
 /* 게임 스크린샷 배경 (data-bg 파일이 있을 때만 .has-bg가 붙음)
    글자가 잘 읽히도록 위에 남색 막을 깔고, 밝은 섹션도 흰 글씨로 바꿈. 카드·폼은 원래 밝은 상자 그대로 */
-.has-bg{position:relative;background:linear-gradient(180deg,rgba(7,29,52,.80) 0%,rgba(7,29,52,.70) 45%,rgba(7,29,52,.90) 100%),var(--bg) var(--bg-pos,center)/cover no-repeat,var(--navy);color:#fff;border-top:0}
+.has-bg{position:relative;background:linear-gradient(180deg,rgba(6,9,32,.80) 0%,rgba(6,9,32,.70) 45%,rgba(6,9,32,.90) 100%),var(--bg) var(--bg-pos,center)/cover no-repeat,var(--navy);color:#fff;border-top:0}
 .has-bg h2{color:#fff}
 .has-bg .sub{color:#dbe4ee}
 .has-bg .form-note{color:#c9d6e4}
 .has-bg .feat,.has-bg .uses li{background:rgba(255,255,255,.94);border-color:transparent;color:var(--ink)}
-.has-bg .form-head .kicker{color:var(--orange)}
+.has-bg .form-head .kicker{color:var(--red)}
 .has-bg form{color:var(--ink)}                                 /* 문의 폼 안 글자는 원래 남색 그대로 */
-.has-bg .step{background:rgba(7,29,52,.78);border-color:#ffffff33}  /* 배경이 복잡해도 단계 카드 글자가 읽히게 */
+.has-bg .step{background:rgba(6,9,32,.78);border-color:#ffffff33}  /* 배경이 복잡해도 단계 카드 글자가 읽히게 */
 .has-bg .b2b-grid .scr + .scr{border-top:0}
 .shot img + .ph{display:none}                                 /* 스크린샷이 있으면 자리표시 줄무늬 숨김 */
 /* 휴대폰: 한 섹션에 화면이 두 장이면 섹션 전체(2화면 높이)에 사진이 늘어나 너무 확대됨
    → 사진과 남색 막을 '한 화면 높이'로 맞춰 화면마다 위아래로 반복해서 깔기 */
 @media (max-width:760px){
   .has-bg{background:
-    linear-gradient(180deg,rgba(7,29,52,.80) 0%,rgba(7,29,52,.70) 45%,rgba(7,29,52,.90) 100%) 0 0/100% var(--sh) repeat-y,
+    linear-gradient(180deg,rgba(6,9,32,.80) 0%,rgba(6,9,32,.70) 45%,rgba(6,9,32,.90) 100%) 0 0/100% var(--sh) repeat-y,
     var(--bg) var(--bg-x,50%) 0/auto var(--sh) repeat-y,
     var(--navy)}
 }
@@ -278,7 +298,9 @@ footer a{color:#c9d6e4}
 /* 화면이 낮은 휴대폰(아이폰 SE, 작은 안드로이드): 글자와 여백을 한 단계 더 줄임 */
 @media (max-width:760px) and (max-height:720px){
   .hero{padding-top:calc(68px + var(--top) * .4)}
-  .hero h1{font-size:34px;margin:12px 0 10px}
+  .hero-logo{width:170px}
+  .hero h1{margin-top:10px}
+  .hero .tagline{font-size:28px;margin:8px 0 10px}
   .hero p.lead{font-size:15px;margin-bottom:18px}
   .form-card{padding:14px}
   .form-card .input,.form-card .btn{padding-top:12px;padding-bottom:12px}
@@ -309,7 +331,8 @@ footer a{color:#c9d6e4}
 /* 아주 낮은 화면(아이폰 SE 사파리 등): 단계 카드의 한 줄 설명은 숨기고 제목만 */
 @media (max-width:760px) and (max-height:600px){
   .hero-form .consent{margin-top:9px}
-  .hero h1{font-size:31px;margin:10px 0 8px}
+  .hero-logo{width:150px}
+  .hero .tagline{font-size:25px;margin:6px 0 8px}
   .hero p.lead{font-size:14px;margin-bottom:12px}
   h2{font-size:24px}
   .steps{margin:12px 0 12px;gap:6px}
@@ -345,7 +368,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo-whale.png" alt=""><span>울산<b>곳곳</b></span></a>
+    <a class="maker" href="#">UDADASOFT</a>
     <a class="b2b-link" href="#b2b" data-cta="header_b2b">기관·기업 문의</a>
   </div>
 </header>
@@ -355,28 +378,44 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
 <section class="hero" id="top">
   <div class="hero-bg" id="heroBg" data-pos="80% 50%"></div>
   <div class="wrap">
-    <span class="eyebrow"><i></i>PC 드라이빙 게임</span>
-    <h1 class="display">우리 동네가<br><em>게임이 됐다</em></h1>
-    <p class="lead">울산 토박이들이 울산을 그대로<br>게임 속에 옮기고 있어요.<br>첫 동네는 <strong>삼산동</strong>이에요.</p>
+    <span class="eyebrow"><i></i>PC 레이싱 게임 · 1월 스팀 무료 데모 목표</span>
+    <h1><img class="hero-logo" src="assets/logo-82racer-600.webp" width="600" height="397" alt="+82 레이서: 울산"></h1>
+    <p class="tagline display">울산을 <em>신나게 달린다</em></p>
+    <p class="lead">울산 토박이 3인 개발팀이<br>울산 도로를 그대로 옮긴 레이싱 게임.<br>첫 무대는 <strong>삼산동</strong>이에요.</p>
 
     <div class="form-card hero-form" id="register">
       <form id="b2cForm" novalidate>
         <div class="row">
           <input class="input" type="email" name="email" inputmode="email" autocomplete="email" placeholder="이메일 주소" required aria-label="이메일 주소">
-          <button class="btn" type="submit" data-cta="hero_submit">스팀 오픈 알림 받기</button>
+          <button class="btn" type="submit" data-cta="hero_submit">무료 데모 알림 받기</button>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="consent"><input type="checkbox" name="consent" required> <span>(필수) 만 14세 이상이며, <button type="button" data-open="privacyB2C">개인정보 수집·이용</button>에 동의합니다.</span></label>
-        <label class="consent consent-opt"><input type="checkbox" name="marketing" required> <span>(필수) <button type="button" data-open="marketingB2C">울산곳곳 소식(광고성 정보) 수신</button>에 동의합니다.</span></label>
+        <label class="consent consent-opt"><input type="checkbox" name="marketing" required> <span>(필수) <button type="button" data-open="marketingB2C">+82 레이서 소식(광고성 정보) 수신</button>에 동의합니다.</span></label>
         <div class="msg" role="alert"></div>
       </form>
       <div class="done" id="b2cDone">
         <div class="done-head"><div class="check">✓</div><h3>알림 신청 완료!</h3></div>
-        <p>스팀 페이지가 열리면 <span style="white-space:nowrap">이메일로 바로 알려 드릴게요.</span><br>열심히 만들고 있으니 <span style="white-space:nowrap">조금만 기다려 주세요!</span></p>
+        <p>스팀 페이지와 무료 데모가 열리면<br><span style="white-space:nowrap">이메일로 바로 알려 드릴게요.</span></p>
         <button type="button" class="btn block share-btn" id="shareBtn" data-cta="done_share">울산 친구에게 알려주기</button>
         <p class="share-msg" id="shareMsg" role="status"></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 무료 데모 소개 -->
+<section class="demo scr scr-sticky" id="demo" data-bg="assets/shot-3.jpg" data-pos="80% 50%">
+  <div class="wrap">
+    <div class="kicker">무료 데모</div>
+    <h2 class="display">1월, 스팀에서<br><em>무료로</em> 달려 보세요</h2>
+    <p class="sub">PC에 설치해서 즐기는 레이싱 게임이에요.<br>울산은 더 생생하게, <span style="white-space:nowrap">주행은 더 부드럽게.</span></p>
+    <div class="stats">
+      <div class="stat"><b>0원</b><span>무료 데모</span></div>
+      <div class="stat"><b>PC</b><span>스팀 설치형</span></div>
+      <div class="stat"><b>1월</b><span>공개 목표</span></div>
+    </div>
+    <p class="form-note fine">* 데모는 무료이고, 본편은 유료로 판매될 수 있어요.<br>* 일정은 개발과 스팀 심사 상황에 따라 <span style="white-space:nowrap">바뀔 수 있어요.</span></p>
   </div>
 </section>
 
@@ -387,11 +426,11 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
     <div class="scr scr-sticky">
       <div class="kicker">게임 속 삼산동</div>
       <h2 class="display">울산 사람은<br>바로 알아봐요</h2>
-      <p class="sub">“어? 여기 거기잖아!” 소리가 절로 나와요.<br>늘 지나던 길과 건물이 <span style="white-space:nowrap">그 자리에 있어요.</span></p>
+      <p class="sub">“어? 여기 거기잖아!” 소리가 절로 나와요.<br>늘 지나던 길이 <span style="white-space:nowrap">레이스 코스가 돼요.</span></p>
       <div class="grid3">
         <div class="feat"><div class="n">01</div><h3>제자리</h3><p>도로와 건물이 실제 위치에 있어요.</p></div>
         <div class="feat"><div class="n">02</div><h3>익숙한 크기</h3><p>눈에 익은 건물이 <span style="white-space:nowrap">눈에 익은 크기로 서 있어요.</span></p></div>
-        <div class="feat"><div class="n">03</div><h3>도로 모양</h3><p>차선과 교차로까지 살려서 <span style="white-space:nowrap">달리는 맛이 달라요.</span></p></div>
+        <div class="feat"><div class="n">03</div><h3>도로 모양</h3><p>차선과 교차로까지 살려서 <span style="white-space:nowrap">코너마다 달리는 맛이 달라요.</span></p></div>
       </div>
       <p class="form-note shot-soon" id="shotSoon">* 실제 게임 화면은 곧 공개할게요. <span style="white-space:nowrap">조금만 기다려 주세요!</span></p>
     </div>
@@ -415,13 +454,13 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   <div class="wrap">
     <div class="kicker">지금 개발 중</div>
     <h2 class="display">삼산동부터,<br>울산 곳곳으로</h2>
-    <p class="sub">한 동네씩 <span style="white-space:nowrap">넓혀 갈 거예요.</span><br>스팀 페이지가 열리면 <span style="white-space:nowrap">이메일로 알려 드릴게요.</span></p>
+    <p class="sub">한 동네씩 <span style="white-space:nowrap">넓혀 갈 거예요.</span><br>스팀 페이지와 데모가 열리면 <span style="white-space:nowrap">이메일로 알려 드릴게요.</span></p>
     <div class="steps">
-      <div class="step"><b>지금</b><h3>삼산동 만드는 중</h3><p>개발 모습은 인스타그램 @udadasoftkr에 올려요.</p></div>
-      <div class="step"><b>준비되면</b><h3>스팀 페이지 오픈</h3><p>열리는 날 이메일로 바로 알려 드려요.</p></div>
-      <div class="step"><b>PC에서</b><h3>삼산동 달리기</h3><p>스팀에서 찜해 두고, 늘 지나던 길을 달려 보세요.</p></div>
+      <div class="step"><b>지금</b><h3>스팀 페이지 준비 중</h3><p>개발 모습은 인스타그램 @udadasoftkr에 올려요.</p></div>
+      <div class="step"><b>1월 목표</b><h3>스팀 무료 데모 공개</h3><p>누구나 무료로 내려받아 삼산동을 달려요.</p></div>
+      <div class="step"><b>그다음</b><h3>정식 출시</h3><p>울산 곳곳으로 넓혀 가요. 정식 버전은 유료로 판매될 수 있어요.</p></div>
     </div>
-    <a class="btn" href="#register" data-cta="mid_cta">스팀 오픈 알림 받기</a>
+    <a class="btn" href="#register" data-cta="mid_cta">무료 데모 알림 받기</a>
   </div>
 </section>
 
@@ -468,21 +507,22 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo-whale.png" alt=""><span>울산<b>곳곳</b></span></a>
+    <a class="brand" href="#"><img src="assets/logo-82racer-600.webp" width="600" height="397" alt="+82 레이서: 울산" style="height:52px"></a>
+    <div style="margin-bottom:8px">+82는 대한민국 국가번호예요. <span style="white-space:nowrap">(구 ‘울산곳곳’)</span></div>
     <div>우다다소프트 · 대표 <span data-co="ceo">이느하</span> · <span style="white-space:nowrap">사업자등록번호 <span data-co="biz">268-04-03902</span></span></div>
     <div>문의 <a data-co="email" href="mailto:udadasoft@naver.com">udadasoft@naver.com</a> · <a href="privacy.html">개인정보처리방침</a></div>
     <div style="margin-top:10px">© 2026 UDADASOFT. All rights reserved.</div>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#register" data-cta="sticky_cta">스팀 오픈 알림 받기</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#register" data-cta="sticky_cta">무료 데모 알림 받기</a></div>
 
 <dialog id="privacyB2C">
-  <h3>개인정보 수집·이용 동의 (스팀 오픈 알림 신청)</h3>
-  <p class="dlg-lead">입력하신 이메일은 스팀 페이지 오픈 알림 등 울산곳곳 소식을 보내 드리는 데에만 사용하며, 정식 출시 3개월 후 파기합니다.</p>
+  <h3>개인정보 수집·이용 동의 (알림 신청)</h3>
+  <p class="dlg-lead">입력하신 이메일은 스팀 페이지·무료 데모 공개 알림 등 +82 레이서: 울산 소식을 보내 드리는 데에만 사용하며, 정식 출시 3개월 후 파기합니다.</p>
   <table>
     <tr><th>수집 항목</th><td>이메일 주소</td></tr>
-    <tr><th>수집 목적</th><td>스팀 페이지 오픈 알림, 울산곳곳 출시·테스트·업데이트 소식, 이벤트 안내</td></tr>
+    <tr><th>수집 목적</th><td>스팀 페이지·무료 데모 공개 알림, +82 레이서: 울산(구 울산곳곳) 출시·테스트·업데이트 소식, 이벤트 안내</td></tr>
     <tr><th>보유 기간</th><td>정식 출시 후 3개월 또는 동의 철회 시까지 (이후 지체 없이 파기)</td></tr>
   </table>
   <p>동의를 거부할 수 있으며, 거부 시 알림 신청이 제한됩니다.</p>
@@ -490,10 +530,10 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   <form method="dialog"><button class="btn block">확인</button></form>
 </dialog>
 <dialog id="marketingB2C">
-  <h3>울산곳곳 소식(광고성 정보) 수신 동의</h3>
-  <p class="dlg-lead">스팀 오픈 알림 등 소식 메일은 광고성 정보에 해당해, 수신에 동의하셔야 보내 드릴 수 있습니다.</p>
+  <h3>+82 레이서 소식(광고성 정보) 수신 동의</h3>
+  <p class="dlg-lead">스팀 페이지·데모 공개 알림 등 소식 메일은 광고성 정보에 해당해, 수신에 동의하셔야 보내 드릴 수 있습니다.</p>
   <table>
-    <tr><th>수신 내용</th><td>스팀 페이지 오픈 알림, 울산곳곳 출시·테스트·업데이트 소식, 이벤트 안내</td></tr>
+    <tr><th>수신 내용</th><td>스팀 페이지·무료 데모 공개 알림, +82 레이서: 울산(구 울산곳곳) 출시·테스트·업데이트 소식, 이벤트 안내</td></tr>
     <tr><th>수신 방법</th><td>이메일</td></tr>
     <tr><th>보유 기간</th><td>정식 출시 후 3개월 또는 수신 거부 시까지 (이후 지체 없이 파기)</td></tr>
   </table>
@@ -542,20 +582,20 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   }
 
   // 광고별 첫 문구 맞춤: 광고 링크의 utm_content(= 메타 광고 이름, 예: A_U9_hometown_C)가 아래 코드로 시작하면
-  // 히어로 제목을 그 광고 이미지 문구와 똑같이 바꿈. 일치하는 게 없으면 기본 문구("우리 동네가 / 게임이 됐다") 그대로.
+  // 로고 아래 문구를 그 광고 이미지 문구와 똑같이 바꿈. 일치하는 게 없으면 기본 문구("울산을 신나게 달린다") 그대로.
   // 새 광고를 만들면 여기에 한 줄 추가하세요. [첫 줄(흰색), 둘째 줄(주황)]
   var HEADLINES = {
     'A_U9': ['어? 우리 동네가', '게임에 들어갔네?'],
     'A_U3': ['여기 울산 어디게?', '정답은 삼산동'],          // 광고: "정답은 아래에 👇" → 랜딩에서 정답 공개
     'C_W1': ['추운 울산 날씨', '이불 속에서 울산 드라이브'],
-    'C_W8': ['연말 약속 삼산이라고?', '울산곳곳에서 만나자'],
+    'C_W8': ['연말 약속 삼산이라고?', '게임 속 삼산동에서 만나자'],
     'B_S1': ['수능 끝!', '울산 도로에서 신나게 달리자'],
     'B_S4': ['면허 따기 전에', '게임으로 삼산동부터 한 바퀴'],
     'B_T1': ['시험 스트레스는', '삼산동 드라이브로 풀자'],   // 당근 15~19세
     'B_T2': ['겨울방학엔', '게임 속 삼산동으로']           // 당근 15~19세
   };
   (function(){
-    var key = String(src.utm_content || '').toUpperCase(), h1 = document.querySelector('.hero h1');
+    var key = String(src.utm_content || '').toUpperCase(), h1 = document.querySelector('.hero .tagline');
     var code = Object.keys(HEADLINES).filter(function(k){ return new RegExp('^' + k + '(?![0-9])').test(key); })[0];
     if (!code || !h1) return;
     var H = HEADLINES[code];
@@ -632,7 +672,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
 
   function send(type, data){
     var body = new URLSearchParams(Object.assign({type:type, page:location.href.split('?')[0], ua:navigator.userAgent, ts:new Date().toISOString()}, src, data));
-    if(!CFG.ENDPOINT){ console.warn('[울산곳곳] ENDPOINT 미설정: 데이터가 저장되지 않았습니다', Object.fromEntries(body)); return Promise.resolve(); }
+    if(!CFG.ENDPOINT){ console.warn('[+82 레이서] ENDPOINT 미설정: 데이터가 저장되지 않았습니다', Object.fromEntries(body)); return Promise.resolve(); }
     // 구글 Apps Script는 응답까지 2~4초 걸려서, 1.2초 안에 네트워크 오류가 없으면 먼저 완료 화면을 보여줌.
     // keepalive: 화면이 바뀌거나 사용자가 앱으로 돌아가도 저장 요청은 끝까지 전송됨
     var req = fetch(CFG.ENDPOINT, {method:'POST', mode:'no-cors', body:body, keepalive:true});
@@ -649,7 +689,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
     var email = f1.email.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err(f1,'이메일 주소를 다시 확인해 주세요.');
     if(!f1.consent.checked) return err(f1,'만 14세 이상인지 확인하고 동의해 주세요.');
-    if(!f1.marketing.checked) return err(f1,'울산곳곳 소식 수신에 동의해 주세요.');
+    if(!f1.marketing.checked) return err(f1,'+82 레이서 소식 수신에 동의해 주세요.');
     var btn = f1.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '신청 중…';
     send('b2c', {email:email, marketing: f1.marketing.checked ? 'Y' : 'N'}).then(function(){
       ugTrack('track','Lead',{content_name:'b2c_preregister'});
@@ -657,7 +697,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
       f1.style.display='none';
       document.getElementById('b2cDone').style.display='block';
       document.querySelector('.hero').classList.add('is-done');
-    }).catch(function(){ btn.disabled=false; btn.textContent='스팀 오픈 알림 받기'; err(f1,'잠시 후 다시 시도해 주세요.'); });
+    }).catch(function(){ btn.disabled=false; btn.textContent='무료 데모 알림 받기'; err(f1,'잠시 후 다시 시도해 주세요.'); });
   });
 
   // 등록 완료 후 "울산 친구에게 알려주기": 휴대폰 공유 창(카카오톡·인스타 DM·문자 등) → 안 되면 링크 복사 → 그것도 안 되면 링크를 보여줌
@@ -665,7 +705,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   document.getElementById('shareBtn').addEventListener('click', function(){
     var msg = document.getElementById('shareMsg');
     var url = location.origin + location.pathname + '?utm_source=share&utm_medium=referral&utm_campaign=friend_share';
-    var text = '울산 토박이들이 만드는 PC 드라이빙 게임 울산곳곳, 첫 동네는 삼산동! 스팀 페이지 열리면 알림 받을 수 있대.';
+    var text = '울산 토박이 3명이 만드는 PC 레이싱 게임 +82 레이서: 울산, 첫 무대는 삼산동! 1월 스팀 무료 데모를 목표로 만들고 있대.';
     ugTrack('trackCustom','Share',{method:'start'});
     function shown(t){ msg.textContent = t; }
     function fallbackCopy(){
@@ -675,7 +715,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
     }
     function manual(){ var i=msg.parentNode.querySelector('.share-link'); if(!i){ i=document.createElement('input'); i.className='input share-link'; i.readOnly=true; i.value=url; i.style.marginTop='8px'; i.style.fontSize='13px'; msg.parentNode.appendChild(i); } i.focus(); i.select(); shown('아래 링크를 길게 눌러 복사해 주세요.'); }
     if (navigator.share) {
-      navigator.share({title:'울산곳곳', text:text, url:url}).then(function(){ ugTrack('trackCustom','Share',{method:'native'}); }).catch(function(e){ if (e && e.name === 'AbortError') return; fallbackCopy(); });
+      navigator.share({title:'+82 레이서: 울산', text:text, url:url}).then(function(){ ugTrack('trackCustom','Share',{method:'native'}); }).catch(function(e){ if (e && e.name === 'AbortError') return; fallbackCopy(); });
     } else fallbackCopy();
   });
 
