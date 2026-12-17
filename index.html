@@ -180,6 +180,11 @@ h2{font-size:clamp(28px,7vw,44px);margin:8px 0 14px}
 .uses li span{color:var(--muted);font-size:14px}
 .b2b form{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:10px}
 .b2b label{font-size:13px;font-weight:700;margin-bottom:-4px}
+.b2b .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b2b .two label{display:block;margin-bottom:4px}
+.b2b textarea.input{display:block;resize:vertical;min-height:76px;line-height:1.45}
+.mail-alt{text-align:center}
+.mail-alt a{font-weight:700}
 @media (max-width:860px){ .b2b-grid{grid-template-columns:1fr} }
 
 /* 무료 데모 소개 (숫자 타일) */
@@ -480,12 +485,12 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
     <div class="scr">
     <div class="form-head"><div class="kicker">기관·기업 문의</div><h2 class="display">도입 문의 남기기</h2></div>
     <form id="b2bForm" novalidate>
-      <label for="org">기관·회사명</label>
-      <input class="input" id="org" name="org" required autocomplete="organization">
-      <label for="name">담당자명</label>
-      <input class="input" id="name" name="name" required autocomplete="name">
+      <div class="two">
+        <div><label for="org">기관·회사명</label><input class="input" id="org" name="org" maxlength="100" required autocomplete="organization"></div>
+        <div><label for="name">담당자명</label><input class="input" id="name" name="name" maxlength="50" required autocomplete="name"></div>
+      </div>
       <label for="contact">연락처 (전화번호 또는 이메일)</label>
-      <input class="input" id="contact" name="contact" required>
+      <input class="input" id="contact" name="contact" maxlength="100" required>
       <label for="interest">관심 분야</label>
       <select class="input" id="interest" name="interest" required>
         <option value="">선택해 주세요</option>
@@ -494,12 +499,15 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
         <option>자율주행·로봇 실험 환경</option>
         <option>기타</option>
       </select>
+      <label for="message">원하시는 내용 (선택)</label>
+      <textarea class="input" id="message" name="message" rows="3" maxlength="1000" placeholder="예: 5월 행사에서 방문객이 직접 달려 보는 체험 부스를 열고 싶어요."></textarea>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent" style="font-weight:400;margin:4px 0 0"><input type="checkbox" name="consent" required> <span>(필수) <button type="button" data-open="privacyB2B">개인정보 수집·이용</button>에 동의합니다.</span></label>
       <button class="btn block" type="submit" data-cta="b2b_submit">도입 문의하기</button>
       <div class="msg" role="alert"></div>
       <div class="done" id="b2bDone"><div class="check">✓</div><h3>문의가 접수되었습니다</h3><p>확인 후 남겨 주신 연락처로 연락드리겠습니다.</p></div>
     </form>
+    <p class="form-note mail-alt">메일이 편하시면 <a href="mailto:udadasoft@naver.com?subject=%5B%2B82%20%EB%A0%88%EC%9D%B4%EC%84%9C%5D%20%EA%B8%B0%EA%B4%80%C2%B7%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98" data-cta="b2b_email">udadasoft@naver.com</a>으로 보내 주세요.</p>
     </div>
   </div>
 </section>
@@ -543,7 +551,7 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
 <dialog id="privacyB2B">
   <h3>개인정보 수집·이용 동의 (도입 문의)</h3>
   <table>
-    <tr><th>수집 항목</th><td>기관·회사명, 담당자명, 연락처, 관심 분야</td></tr>
+    <tr><th>수집 항목</th><td>기관·회사명, 담당자명, 연락처, 관심 분야, 문의 내용(선택)</td></tr>
     <tr><th>수집 목적</th><td>도입 문의 응대 및 상담</td></tr>
     <tr><th>보유 기간</th><td>문의 처리 완료 후 1년 또는 동의 철회 시까지</td></tr>
   </table>
@@ -724,8 +732,8 @@ dialog p.dlg-lead{font-size:14px;color:var(--ink);background:var(--cream);border
   f2.addEventListener('submit', function(e){
     e.preventDefault(); clearErr(f2);
     if(f2.website.value) return;
-    var d = {org:f2.org.value.trim(), name:f2.name.value.trim(), contact:f2.contact.value.trim(), interest:f2.interest.value};
-    if(!d.org || !d.name || !d.contact || !d.interest) return err(f2,'모든 항목을 입력해 주세요.');
+    var d = {org:f2.org.value.trim(), name:f2.name.value.trim(), contact:f2.contact.value.trim(), interest:f2.interest.value, message:f2.message.value.trim()};
+    if(!d.org || !d.name || !d.contact || !d.interest) return err(f2,'기관명, 담당자명, 연락처, 관심 분야를 모두 입력해 주세요.');
     if(!f2.consent.checked) return err(f2,'개인정보 수집·이용에 동의해 주세요.');
     var btn = f2.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = '접수 중…';
     send('b2b', d).then(function(){
